@@ -7,362 +7,366 @@
 <title>Asafu-Adjaye &amp; Partners | Chartered Accountants, Accra &amp; Kumasi · Since 1987</title>
 <meta name="description" content="Asafu-Adjaye & Partners, Chartered Accountants since 1987. Independent audit and assurance for government institutions, banks, donor-funded projects and companies. Offices in Adabraka, Accra and Manhyia, Kumasi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Schibsted+Grotesk:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Schibsted+Grotesk:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap">
 <style>
-/* Asafu-Adjaye & Partners — no surviving logo/colours online (old site images were never archived), so this
-   look is OUR proposal, explained in the pitch: an "audit ledger" — deep ledger green, warm paper, brass seal.
-   Patterns from the niche study (Saffery, HaysMac): calm serif headline, one deep colour, white space,
-   trust signals first. Motion: GSAP 3.15.1 + ScrollTrigger, disabled under prefers-reduced-motion.
-   Copy = the firm's own words from its 2013 site + SEC/ICAG registers. Spectral + Schibsted Grotesk + Red Hat Mono. */
+/* Asafu-Adjaye & Partners — STRUCTURE comes from the firm's own artefact: the site IS an Independent Auditor's
+   Report. Report contents as navigation, paper "pages" on a desk, Opinion page with a self-drawing signature and a
+   stamped seal, services as "Notes to the report", clients as a ruled "Schedule" with auditor's tick marks drawn
+   in red pen, offices as the "Registered office" back page, contact as a fill-in ENGAGEMENT LETTER.
+   No surviving logo/colours online -> palette is our proposal (ledger green, paper, brass, auditor's red pen).
+   Motion: GSAP 3.15.1 + ScrollTrigger, off under prefers-reduced-motion; page is complete without JS. */
 :root {
-  --paper: #f4f1ea; --white: #fffefb; --ink: #13201c; --mute: #56605b; --line: #d9d3c4;
-  --green: #0f3d33; --green-2: #15513f; --green-l: #e3ece7; --brass: #a8823a; --brass-l: #d9bf86;
+  --desk: #e7e2d6; --paper: #fffdf8; --ink: #17201d; --mute: #5e6762; --line: #ddd6c6;
+  --green: #0f3d33; --green-2: #1a5444; --brass: #8a6a29; --brass-g: #d2b06a; --pen: #b3261e;
   --serif: "Spectral", Georgia, serif; --sans: "Schibsted Grotesk", system-ui, sans-serif; --mono: "Red Hat Mono", ui-monospace, monospace;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 400 17px/1.65 var(--serif); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-img { max-width: 100%; display: block; }
-.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
-.mono { font-family: var(--mono); letter-spacing: .02em; }
-.eyebrow { font: 500 12.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+.mono { font-family: var(--mono); }
+.sc { font: 500 12px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
 
-/* top strip + nav */
-.strip { background: var(--green); color: #cfe0d8; font: 500 12.5px/1 var(--mono); letter-spacing: .06em; }
-.strip .wrap { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
-.strip a { text-decoration: none; color: #fff; }
-.strip .left span + span::before { content: "·"; margin: 0 10px; color: var(--brass-l); }
-nav.top { position: sticky; top: 0; z-index: 20; background: rgba(244, 241, 234, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 24px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.seal { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--green); display: grid; place-items: center;
-  font: 500 15px/1 var(--serif); color: var(--green); position: relative; flex: none; }
-.seal::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1px dashed var(--brass); }
-.brand b { display: block; font: 500 19px/1.1 var(--serif); letter-spacing: .01em; }
-.brand small { display: block; font: 500 10.5px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
-.links { display: flex; align-items: center; gap: 28px; font-size: 15px; }
-.links a { text-decoration: none; color: var(--ink); }
-.links a:hover { color: var(--green-2); }
-.links a.btn, .links a.btn:hover { color: #fff; }
+/* ---------- report spine (contents) ---------- */
+.spine { position: fixed; inset: 0 auto 0 0; width: 300px; background: var(--green); color: #d6e3dd; padding: 34px 30px; display: flex; flex-direction: column; z-index: 10; }
+.spine .firm { font: 500 22px/1.15 var(--serif); color: #fff; }
+.spine .firm small { display: block; margin-top: 8px; font: 500 11px/1.5 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #a9c2b8; }
+.spine h4 { margin: 46px 0 14px; color: var(--brass-g); }
+.toc { list-style: none; margin: 0; padding: 0 0 0 18px; position: relative; }
+.toc::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 1px; background: rgba(255,255,255,.18); }
+.toc .prog { position: absolute; left: 0; top: 6px; width: 1px; height: calc(100% - 12px); background: var(--brass-g); transform-origin: top; transform: scaleY(0); }
+.toc a { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; text-decoration: none; font: 400 17px/1.3 var(--serif); color: #d6e3dd; border-bottom: 1px dotted rgba(255,255,255,.18); }
+.toc a span:last-child { font: 400 13px var(--mono); color: #8fb0a3; }
+.toc a.on, .toc a:hover { color: #fff; }
+.toc a.on span:last-child { color: var(--brass-g); }
+.spine .foot { margin-top: auto; font-size: 14px; line-height: 1.5; }
+.spine .foot a { display: block; text-decoration: none; color: #fff; font: 500 14px/1.9 var(--mono); }
+.spine .engage { display: block; margin-top: 18px; text-align: center; padding: 13px; border: 1.5px solid var(--brass-g); color: #fff; text-decoration: none; font: 600 14.5px/1 var(--sans); }
+.spine .engage:hover { background: var(--brass-g); color: var(--green); }
+.mbar { display: none; }
+
+/* ---------- desk + pages ---------- */
+main { margin-left: 300px; padding: 56px 56px 80px; }
+.page { position: relative; max-width: 860px; margin: 0 auto 56px; background: var(--paper); padding: 64px 72px 84px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 30px 60px -38px rgba(23, 32, 29, .45); }
+.page::after { content: ""; position: absolute; inset: 10px; border: 1px solid var(--line); pointer-events: none; }
+.runhead { display: flex; justify-content: space-between; gap: 16px; color: var(--mute); padding-bottom: 14px; border-bottom: 1px solid var(--ink); margin-bottom: 40px; }
+.folio { position: absolute; bottom: 28px; left: 0; right: 0; text-align: center; color: var(--mute); }
+h2.title { font: 600 15px/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; margin: 0 0 6px; }
+.to { font-style: italic; color: var(--mute); margin: 0 0 34px; }
+h3 { font: 600 19px/1.3 var(--serif); margin: 30px 0 8px; }
+p { margin: 0 0 14px; }
+
+/* opinion page */
+.letterhead { display: flex; align-items: center; gap: 18px; margin-bottom: 46px; }
+.seal { width: 74px; height: 74px; flex: none; }
+.letterhead b { display: block; font: 500 30px/1.05 var(--serif); }
+.letterhead small { display: block; margin-top: 6px; color: var(--mute); }
+.opinion { font-size: 21px; line-height: 1.55; }
+.opinion em { color: var(--green-2); }
+.keymatters { width: 100%; border-collapse: collapse; margin: 14px 0 6px; font-size: 16px; }
+.keymatters td { padding: 11px 0; border-bottom: 1px solid var(--line); }
+.keymatters td:last-child { text-align: right; font-family: var(--mono); font-size: 14.5px; }
+.sign { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-top: 46px; }
+.sign svg.sig { width: 260px; height: 92px; display: block; }
+.sign svg.sig path { fill: none; stroke: #1d3a8a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sign .who { border-top: 1px solid var(--ink); padding-top: 8px; width: 280px; font-size: 15px; line-height: 1.45; }
+.stamp { width: 150px; height: 150px; transform: rotate(-11deg); opacity: .9; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; padding-top: 26px; border-top: 1px dashed var(--line); }
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; font: 600 15px/1 var(--sans); text-decoration: none;
-  border: 1.5px solid var(--green); background: var(--green); color: #fff; cursor: pointer; transition: background .2s, color .2s; }
+  background: var(--green); color: #fff; border: 1.5px solid var(--green); cursor: pointer; }
 .btn:hover { background: var(--green-2); }
-.btn.ghost { background: transparent; color: var(--green); }
-.btn.ghost:hover { background: var(--green); color: #fff; }
-.btn .arr { transition: transform .2s; }
-.btn:hover .arr { transform: translateX(3px); }
-.menu-btn { display: none; background: none; border: 1.5px solid var(--green); width: 44px; height: 44px; font-size: 20px; color: var(--green); cursor: pointer; }
+.btn.line { background: transparent; color: var(--green); }
+.btn.line:hover { background: var(--green); color: #fff; }
 
-/* hero */
-.hero { padding: 84px 0 72px; }
-.hero .wrap { display: grid; grid-template-columns: 1.25fr .9fr; gap: 64px; align-items: end; }
-.hero h1 { font: 300 clamp(44px, 6vw, 84px)/1.02 var(--serif); letter-spacing: -.02em; margin: 18px 0 26px; }
-.hero h1 em { font-style: italic; color: var(--green-2); }
-.hero h1 .ln { display: block; overflow: hidden; padding-bottom: .06em; }
-.hero h1 .ln > span { display: inline-block; }
-.hero p.lede { font-size: 19px; max-width: 34em; color: #2c3833; margin: 0 0 32px; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+/* notes page */
+.notes { columns: 2; column-gap: 44px; column-rule: 1px solid var(--line); }
+.note { break-inside: avoid; margin-bottom: 26px; }
+.note .n { display: flex; align-items: baseline; gap: 12px; margin: 0 0 6px; }
+.note .n .sc { color: var(--brass); }
+.note .n b { font: 600 18px/1.3 var(--serif); }
+.note p { font-size: 15.5px; line-height: 1.6; margin: 0; padding-left: 0; }
+.note p .ix { font-family: var(--mono); font-size: 12.5px; color: var(--mute); margin-right: 6px; }
 
-.ledger { background: var(--white); border: 1px solid var(--line); padding: 28px 28px 22px; position: relative; box-shadow: 0 24px 50px -30px rgba(15, 61, 51, .35); }
-.ledger::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--green); }
-.ledger h3 { margin: 0 0 14px; font: 500 12.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
-.ledger .row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; position: relative; font-size: 15.5px; }
-.ledger .row .rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); transform-origin: left; }
-.ledger .row span:last-child { font-family: var(--mono); font-size: 14.5px; text-align: right; }
-.ledger .stamp { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1.5px solid var(--brass);
-  color: var(--brass); font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; transform: rotate(-2deg); }
+/* schedule page */
+table.sched { width: 100%; border-collapse: collapse; font-size: 16px; }
+table.sched th { text-align: left; color: var(--mute); padding: 0 0 12px; border-bottom: 2px solid var(--ink); }
+table.sched td { padding: 15px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.sched td.no { font: 400 13.5px var(--mono); color: var(--brass); width: 58px; }
+table.sched td.cl { font: 400 19px/1.3 var(--serif); }
+table.sched td.sec { color: var(--mute); font: 400 14px/1.3 var(--sans); }
+table.sched td.tk { width: 44px; text-align: right; }
+table.sched td.tk svg { width: 26px; height: 22px; }
+table.sched td.tk path { fill: none; stroke: var(--pen); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.legend { display: flex; gap: 8px; align-items: center; margin-top: 16px; font: 400 13.5px var(--sans); color: var(--mute); }
+.legend svg { width: 20px; height: 17px; }
+.legend path { fill: none; stroke: var(--pen); stroke-width: 2.4; stroke-linecap: round; }
 
-/* figures band */
-.figs { background: var(--green); color: #fff; }
-.figs .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
-.fig { padding: 40px 28px; border-left: 1px solid rgba(255, 255, 255, .14); }
-.fig:first-child { border-left: 0; padding-left: 0; }
-.fig .n { font: 300 58px/1 var(--serif); letter-spacing: -.02em; }
-.fig .n sup { font-size: .45em; color: var(--brass-l); margin-left: 2px; }
-.fig .l { margin-top: 10px; font-size: 14.5px; color: #cfe0d8; max-width: 16em; }
+/* registered office page */
+.offices { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.offices h3 { margin-top: 0; }
+.offices p { font-size: 16px; margin: 0 0 4px; }
+.offices iframe { width: 100%; aspect-ratio: 4/3; border: 1px solid var(--line); margin-top: 16px; filter: grayscale(.35); }
 
-section { padding: 104px 0; }
-.sec-head { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: end; margin-bottom: 56px; }
-.sec-head h2 { font: 300 clamp(34px, 4.2vw, 54px)/1.08 var(--serif); letter-spacing: -.015em; margin: 14px 0 0; }
-.sec-head p { margin: 0; color: var(--mute); font-size: 17.5px; }
+/* engagement letter */
+.letter { font-size: 18.5px; line-height: 2.1; }
+.letter .date { text-align: right; font-family: var(--mono); font-size: 14px; color: var(--mute); margin-bottom: 24px; line-height: 1.5; }
+.letter input, .letter select { font: inherit; font-size: 17px; color: var(--green); background: transparent; border: 0; border-bottom: 1.5px dashed var(--brass);
+  padding: 0 4px; min-width: 9ch; max-width: 100%; border-radius: 0; }
+.letter input:focus, .letter select:focus { outline: none; border-bottom: 1.5px solid var(--green); background: #f3efe4; }
+.letter .w-l { width: 22ch; } .letter .w-m { width: 15ch; } .letter .w-s { width: 11ch; }
+.letter textarea { display: block; width: 100%; font: 400 16px/1.6 var(--serif); border: 1px dashed var(--brass); background: transparent; padding: 10px 12px; margin-top: 6px; border-radius: 0; }
+.letter .yours { margin-top: 26px; line-height: 1.6; }
+.letter .hint { font: 400 13.5px/1.5 var(--sans); color: var(--mute); margin-top: 12px; }
 
-/* services */
-.svc { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
-.svc article { padding: 30px 30px 34px 0; border-bottom: 1px solid var(--line); position: relative; }
-.svc article + article { padding-left: 30px; border-left: 1px solid var(--line); }
-.svc article:nth-child(3n+1) { padding-left: 0; border-left: 0; }
-.svc .no { font: 500 13px/1 var(--mono); color: var(--brass); }
-.svc h3 { font: 400 25px/1.2 var(--serif); margin: 16px 0 10px; }
-.svc p { margin: 0; color: var(--mute); font-size: 15.5px; }
+footer { margin-left: 300px; padding: 0 56px 46px; text-align: center; color: var(--mute); font: 400 13px/1.6 var(--sans); }
 
-/* track record ledger */
-.record { background: var(--white); border-block: 1px solid var(--line); }
-table.book { width: 100%; border-collapse: collapse; font-size: 16px; }
-table.book th { text-align: left; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute);
-  padding: 0 0 14px; border-bottom: 2px solid var(--ink); }
-table.book td { padding: 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-table.book td:first-child { font-family: var(--mono); color: var(--brass); width: 64px; font-size: 14px; padding-top: 21px; }
-table.book td:nth-child(2) { font: 400 21px/1.3 var(--serif); }
-table.book td:last-child { color: var(--mute); text-align: right; font-size: 15px; }
-.note { margin-top: 18px; font-size: 13.5px; color: var(--mute); }
-
-/* firm */
-.firm .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
-.firm blockquote { margin: 0; font: 300 clamp(26px, 2.8vw, 36px)/1.3 var(--serif); color: var(--green); }
-.firm blockquote::before { content: "“"; display: block; font-size: 2.4em; line-height: .6; color: var(--brass); }
-.firm .body p { margin: 0 0 18px; color: #2c3833; }
-.ticks { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
-.ticks li { display: flex; gap: 12px; align-items: baseline; font-size: 15.5px; }
-.ticks li::before { content: "✓"; color: var(--brass); font-weight: 700; }
-
-/* offices */
-.offices { background: var(--green); color: #fff; }
-.offices .sec-head p { color: #cfe0d8; }
-.off { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-.off article { border: 1px solid rgba(255, 255, 255, .18); padding: 30px; }
-.off h3 { font: 400 30px/1.1 var(--serif); margin: 10px 0 14px; }
-.off p { margin: 0 0 6px; color: #dfeae5; }
-.off a { color: #fff; }
-.off .map { margin-top: 22px; aspect-ratio: 16/8; width: 100%; border: 0; filter: grayscale(.4) contrast(1.05); }
-
-/* contact */
-.contact .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; }
-.contact h2 { font: 300 clamp(34px, 4.2vw, 54px)/1.08 var(--serif); margin: 14px 0 18px; letter-spacing: -.015em; }
-.contact .direct { margin-top: 28px; display: grid; gap: 14px; }
-.contact .direct a { display: flex; justify-content: space-between; gap: 12px; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
-.contact .direct a span:last-child { font-family: var(--mono); color: var(--green); }
-form.req { background: var(--white); border: 1px solid var(--line); padding: 34px; display: grid; gap: 18px; }
-form.req label { display: grid; gap: 7px; font: 500 12.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
-form.req input, form.req select, form.req textarea { font: 400 16px/1.4 var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line);
-  padding: 13px 14px; border-radius: 0; width: 100%; }
-form.req input:focus, form.req select:focus, form.req textarea:focus { outline: 2px solid var(--green); outline-offset: 1px; }
-form.req .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-form.req small { color: var(--mute); font-size: 13px; }
-
-footer { background: var(--ink); color: #b9c4bf; padding: 46px 0; font-size: 14px; }
-footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-footer b { color: #fff; font: 500 17px var(--serif); }
-
-/* phones / small tablets (desktop layout holds to ~860px) */
-@media (max-width: 860px) {
-  .links { display: none; }
-  .menu-btn { display: inline-grid; place-items: center; }
-  .links.open { display: flex; position: absolute; top: 74px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
-    background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 24px 20px; }
-  .links.open a { padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .links.open .btn { margin-top: 14px; justify-content: center; }
-  .strip .right { display: none; }
-  .hero { padding: 52px 0 56px; }
-  .hero .wrap, .sec-head, .firm .wrap, .contact .wrap, .off { grid-template-columns: 1fr; gap: 36px; }
-  .figs .wrap { grid-template-columns: 1fr 1fr; }
-  .fig { padding: 28px 18px; }
-  .fig:nth-child(3) { border-left: 0; padding-left: 0; }
-  .fig:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .14); }
-  .fig .n { font-size: 44px; }
-  .svc { grid-template-columns: 1fr; }
-  .svc article, .svc article + article { padding: 26px 0; border-left: 0; }
-  section { padding: 72px 0; }
-  table.book td:last-child { display: none; }
-  form.req { padding: 24px; }
-  form.req .two { grid-template-columns: 1fr; }
+/* ---------- phones / small tablets (report layout holds to ~860px wide content) ---------- */
+@media (max-width: 1100px) {
+  .spine { width: 250px; padding: 28px 22px; }
+  main, footer { margin-left: 250px; }
+  main { padding: 40px 32px 70px; }
+  .page { padding: 52px 48px 76px; }
 }
-@media (max-width: 420px) {
-  .strip .left span:nth-child(3) { display: none; }
-  .brand small { display: none; }
-  .wrap { width: min(1200px, 100% - 32px); }
+@media (max-width: 860px) {
+  .spine { transform: translateX(-100%); transition: transform .3s ease; width: min(320px, 86vw); box-shadow: 0 0 60px rgba(0,0,0,.3); }
+  .spine.open { transform: none; }
+  .mbar { display: flex; position: sticky; top: 0; z-index: 9; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--green); color: #fff; padding: 12px 18px; }
+  .mbar b { font: 500 17px/1.1 var(--serif); }
+  .mbar button { background: none; border: 1.5px solid var(--brass-g); color: #fff; font: 500 12px/1 var(--mono); letter-spacing: .12em; padding: 10px 12px; cursor: pointer; }
+  main, footer { margin-left: 0; }
+  main { padding: 20px 12px 60px; }
+  .page { padding: 36px 24px 66px; margin-bottom: 28px; }
+  .page::after { inset: 6px; }
+  .runhead span:last-child { display: none; }
+  .letterhead b { font-size: 24px; }
+  .seal { width: 58px; height: 58px; }
+  .opinion { font-size: 18.5px; }
+  .notes { columns: 1; }
+  .sign { grid-template-columns: 1fr; }
+  .sign .who, .sign svg.sig { width: 100%; max-width: 280px; }
+  .stamp { width: 120px; height: 120px; justify-self: end; margin-top: -40px; }
+  table.sched td.sec { display: none; }
+  table.sched td.cl { font-size: 17px; }
+  .offices { grid-template-columns: 1fr; }
+  .letter { font-size: 17px; line-height: 2.2; }
+  .letter .w-l, .letter .w-m { width: 100%; }
 }
 </style>
 <style>body{margin:0}</style>
 </head>
 <body>
 
-<div class="strip"><div class="wrap">
-  <div class="left"><span>ICAG licensed</span><span>SEC registered audit firm</span><span>Accra · Kumasi</span></div>
-  <div class="right"><a href="tel:+233302222614">0302 222 614</a></div>
-</div></div>
+<!-- phone bar -->
+<div class="mbar"><b>Asafu-Adjaye &amp; Partners</b>
+  <button aria-label="Open contents" onclick="document.getElementById('spine').classList.toggle('open')">CONTENTS ☰</button></div>
 
-<nav class="top"><div class="wrap">
-  <a class="brand" href="#top"><span class="seal">A&amp;P</span><span><b>Asafu-Adjaye &amp; Partners</b><small>Chartered Accountants · Est. 1987</small></span></a>
-  <div class="links" id="links">
-    <a href="#services">Services</a><a href="#record">Track record</a><a href="#firm">The firm</a><a href="#offices">Offices</a>
-    <a class="btn" href="#contact">Request a proposal <span class="arr">→</span></a>
+<aside class="spine" id="spine">
+  <div class="firm">Asafu-Adjaye &amp; Partners<small>Chartered Accountants<br>Accra · Kumasi · Est. 1987</small></div>
+  <h4 class="sc">Contents</h4>
+  <ul class="toc" id="toc">
+    <i class="prog"></i>
+    <li><a href="#opinion"><span>Auditor's opinion</span><span>01</span></a></li>
+    <li><a href="#notes"><span>Notes: our services</span><span>02</span></a></li>
+    <li><a href="#schedule"><span>Schedule of engagements</span><span>03</span></a></li>
+    <li><a href="#office"><span>Registered office</span><span>04</span></a></li>
+    <li><a href="#engage"><span>Engagement letter</span><span>05</span></a></li>
+  </ul>
+  <div class="foot">
+    <a href="tel:+233302222614">0302 222 614</a>
+    <a href="mailto:aapghana1@gmail.com">aapghana1@gmail.com</a>
+    <a class="engage" href="#engage">Engage the firm →</a>
   </div>
-  <button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="const l=document.getElementById('links');const o=l.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'✕':'☰'">☰</button>
-</div></nav>
+</aside>
 
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <div class="eyebrow">Chartered Accountants · Adabraka, Accra</div>
-    <h1><span class="ln"><span>Independent audit</span></span><span class="ln"><span>and assurance,</span></span><span class="ln"><span><em>since 1987.</em></span></span></h1>
-    <p class="lede">A partner-led firm of Chartered Accountants trusted to audit government institutions and MDAs on behalf of the Auditor-General, and shortlisted by leading commercial banks.</p>
-    <div class="cta"><a class="btn" href="#contact">Request a proposal <span class="arr">→</span></a><a class="btn ghost" href="#record">See our track record</a></div>
+<main>
+<!-- 01 OPINION -->
+<section class="page" id="opinion">
+  <div class="runhead sc"><span>Asafu-Adjaye &amp; Partners</span><span>Independent auditor's report</span></div>
+  <div class="letterhead">
+    <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="#0f3d33" stroke-width="2"/>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#8a6a29" stroke-width="1" stroke-dasharray="2 3"/>
+      <text x="50" y="58" text-anchor="middle" font-family="Spectral, serif" font-size="26" fill="#0f3d33">A&amp;P</text></svg>
+    <div><b>Asafu-Adjaye &amp; Partners</b><small class="sc">Chartered Accountants · 88 Kwame Nkrumah Ave, Adabraka, Accra</small></div>
   </div>
-  <aside class="ledger" aria-label="Firm particulars">
-    <h3>Firm particulars</h3>
-    <div class="row"><span>Established</span><span>26 Nov 1987</span><i class="rule"></i></div>
-    <div class="row"><span>Registration no.</span><span>P-10,318</span><i class="rule"></i></div>
-    <div class="row"><span>Institute of Chartered Accountants (Ghana)</span><span>Licensed</span><i class="rule"></i></div>
-    <div class="row"><span>Securities &amp; Exchange Commission</span><span>Registered auditor</span><i class="rule"></i></div>
-    <div class="row"><span>Offices</span><span>Accra · Kumasi</span><i class="rule"></i></div>
-    <div class="stamp">✓ In good standing</div>
-  </aside>
-</div></header>
 
-<div class="figs"><div class="wrap">
-  <div class="fig"><div class="n"><span data-count="38">38</span></div><div class="l">years in practice, since November 1987</div></div>
-  <div class="fig"><div class="n"><span data-count="10">10</span><sup>+</sup></div><div class="l">public bodies and banks on our published client list</div></div>
-  <div class="fig"><div class="n"><span data-count="2">2</span></div><div class="l">offices: Adabraka, Accra and Manhyia, Kumasi</div></div>
-  <div class="fig"><div class="n">ACCA</div><div class="l">partners are Fellows of ACCA (UK) and members of ICAG</div></div>
-</div></div>
+  <h2 class="title">Independent auditor's report</h2>
+  <p class="to">To boards, accounting officers and lenders looking for an auditor</p>
 
-<section id="services"><div class="wrap">
-  <div class="sec-head">
-    <div><div class="eyebrow">What we do</div><h2>Assurance for the institutions Ghana depends on.</h2></div>
-    <p>From state enterprises to rural banks and donor-funded projects, we deliver audits that boards, regulators and lenders can rely on.</p>
-  </div>
-  <div class="svc">
-    <article><div class="no">01</div><h3>Statutory audit &amp; assurance</h3><p>Independent audits of companies and banks, prepared to ICAG and international standards.</p></article>
-    <article><div class="no">02</div><h3>Public sector &amp; MDA audits</h3><p>Audits of government institutions and MDAs carried out on behalf of the Auditor-General of Ghana.</p></article>
-    <article><div class="no">03</div><h3>Donor &amp; World Bank projects</h3><p>Financial audits of World Bank and other donor-sponsored projects, to funder requirements.</p></article>
-    <article><div class="no">04</div><h3>Internal audit</h3><p>Internal firm auditing that tests controls and keeps management ahead of external review.</p></article>
-    <article><div class="no">05</div><h3>Accounting services</h3><p>Bookkeeping and preparation of financial statements by qualified, experienced staff.</p></article>
-    <article><div class="no">06</div><h3>Financial reports for bank credit</h3><p>Shortlisted by leading commercial banks to report on customers' finances ahead of advances.</p></article>
-  </div>
-</div></section>
+  <h3>Opinion</h3>
+  <p class="opinion">In our opinion, an audit is only as good as the independence and care behind it. <em>Since 26 November 1987</em>, Asafu-Adjaye &amp; Partners has audited government institutions and MDAs on behalf of the Auditor-General of Ghana, state enterprises, rural banks and donor-funded projects, with quality as our primary objective.</p>
 
-<section class="record" id="record"><div class="wrap">
-  <div class="sec-head">
-    <div><div class="eyebrow">Track record</div><h2>Selected clients.</h2></div>
-    <p>Audit and advisory assignments completed for public institutions, state enterprises and rural banks across Ghana.</p>
+  <h3>Basis for opinion</h3>
+  <p>We are a partner-led firm. Our partners are Fellows of the Association of Chartered Certified Accountants (UK) and members of the Institute of Chartered Accountants (Ghana). Our audit working papers are peer-reviewed with our associate firm, Opoku Andoh &amp; Co., Tema.</p>
+
+  <h3>Key matters</h3>
+  <table class="keymatters">
+    <tr><td>Registered at the Registrar-General's Department</td><td>P-10,318 · 1987</td></tr>
+    <tr><td>Institute of Chartered Accountants (Ghana)</td><td>Licensed</td></tr>
+    <tr><td>Securities and Exchange Commission</td><td>Registered auditor</td></tr>
+    <tr><td>Shortlisted by leading commercial banks</td><td>Credit reports</td></tr>
+  </table>
+
+  <div class="sign">
+    <div>
+      <svg class="sig" viewBox="0 0 260 92" aria-label="Signature"><path id="sigpath" d="M8 62 C 22 20, 40 18, 44 46 C 47 66, 30 74, 26 60 C 22 44, 52 30, 66 44 C 76 54, 70 70, 62 66 C 56 62, 70 40, 86 42 C 100 44, 92 66, 104 64 C 116 62, 118 34, 132 36 C 146 38, 136 62, 150 60 C 168 58, 170 28, 186 30 C 200 32, 190 58, 206 56 C 222 54, 228 40, 252 36 M 40 76 C 90 70, 160 70, 236 66"/></svg>
+      <div class="who"><b>Asafu-Adjaye &amp; Partners</b><br>Chartered Accountants, Accra<br><span class="mono" style="font-size:13px;color:var(--mute)">26 Nov 1987 – present</span></div>
+    </div>
+    <svg class="stamp" viewBox="0 0 160 160" aria-hidden="true">
+      <defs><path id="ring" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+      <circle cx="80" cy="80" r="74" fill="none" stroke="#8a6a29" stroke-width="3"/>
+      <circle cx="80" cy="80" r="44" fill="none" stroke="#8a6a29" stroke-width="1.5"/>
+      <text font-family="Red Hat Mono, monospace" font-size="11.5" letter-spacing="2.6" fill="#8a6a29"><textPath href="#ring">ASAFU-ADJAYE &amp; PARTNERS · CHARTERED ACCOUNTANTS ·</textPath></text>
+      <text x="80" y="76" text-anchor="middle" font-family="Spectral, serif" font-size="15" fill="#8a6a29">EST.</text>
+      <text x="80" y="96" text-anchor="middle" font-family="Spectral, serif" font-size="22" fill="#8a6a29">1987</text>
+    </svg>
   </div>
-  <table class="book">
-    <thead><tr><th>No.</th><th>Client</th><th>Sector</th></tr></thead>
+
+  <div class="actions">
+    <a class="btn" href="#engage">Request an engagement letter →</a>
+    <a class="btn line" href="#schedule">See the schedule of engagements</a>
+  </div>
+  <div class="folio sc">— 01 —</div>
+</section>
+
+<!-- 02 NOTES -->
+<section class="page" id="notes">
+  <div class="runhead sc"><span>Asafu-Adjaye &amp; Partners</span><span>Notes to the report</span></div>
+  <h2 class="title">Notes to the report</h2>
+  <p class="to">The services this firm provides</p>
+  <div class="notes">
+    <div class="note"><div class="n"><span class="sc">Note 1</span><b>Statutory audit &amp; assurance</b></div>
+      <p><span class="ix">1.1</span>Independent audits of companies and banks, giving boards, shareholders and regulators an opinion they can rely on.</p></div>
+    <div class="note"><div class="n"><span class="sc">Note 2</span><b>Public sector &amp; MDA audits</b></div>
+      <p><span class="ix">2.1</span>Audits of government institutions and Ministries, Departments and Agencies, carried out on behalf of the Auditor-General of Ghana.</p></div>
+    <div class="note"><div class="n"><span class="sc">Note 3</span><b>Donor &amp; World Bank projects</b></div>
+      <p><span class="ix">3.1</span>Financial audits of World Bank and other donor-sponsored projects, reported to each funder's requirements.</p></div>
+    <div class="note"><div class="n"><span class="sc">Note 4</span><b>Internal audit</b></div>
+      <p><span class="ix">4.1</span>Internal firm auditing that tests controls and keeps management ahead of the external auditor.</p></div>
+    <div class="note"><div class="n"><span class="sc">Note 5</span><b>Accounting services</b></div>
+      <p><span class="ix">5.1</span>Bookkeeping and preparation of financial statements by qualified, experienced staff.</p></div>
+    <div class="note"><div class="n"><span class="sc">Note 6</span><b>Financial reports for bank credit</b></div>
+      <p><span class="ix">6.1</span>Shortlisted by leading commercial banks to report on customers' finances before advances are granted.</p></div>
+  </div>
+  <div class="folio sc">— 02 —</div>
+</section>
+
+<!-- 03 SCHEDULE -->
+<section class="page" id="schedule">
+  <div class="runhead sc"><span>Asafu-Adjaye &amp; Partners</span><span>Schedule 1</span></div>
+  <h2 class="title">Schedule 1: Selected engagements</h2>
+  <p class="to">Audit and advisory assignments completed for public institutions, state enterprises and rural banks</p>
+  <table class="sched">
+    <thead><tr><th class="sc">No.</th><th class="sc">Client</th><th class="sc">Sector</th><th></th></tr></thead>
     <tbody>
-      <tr><td>001</td><td>Electricity Company of Ghana Limited</td><td>Energy · State enterprise</td></tr>
-      <tr><td>002</td><td>Ghana Railways Company Limited</td><td>Transport · State enterprise</td></tr>
-      <tr><td>003</td><td>University of Cape Coast</td><td>Education · Public university</td></tr>
-      <tr><td>004</td><td>Ghana Investment Promotion Centre</td><td>Government agency</td></tr>
-      <tr><td>005</td><td>Revenue Agencies Governing Board</td><td>Government agency</td></tr>
-      <tr><td>006</td><td>Pomadze Poultry Enterprise Limited</td><td>Agriculture</td></tr>
-      <tr><td>007</td><td>Nafana Rural Bank Limited</td><td>Banking · Rural bank</td></tr>
-      <tr><td>008</td><td>Derma Area Rural Bank Limited</td><td>Banking · Rural bank</td></tr>
-      <tr><td>009</td><td>Asutifi Rural Bank Limited</td><td>Banking · Rural bank</td></tr>
-      <tr><td>010</td><td>Ahafo-Ano Premier Rural Bank Limited</td><td>Banking · Rural bank</td></tr>
+      <tr><td class="no">001</td><td class="cl">Electricity Company of Ghana Ltd</td><td class="sec">Energy · State enterprise</td><td class="tk"></td></tr>
+      <tr><td class="no">002</td><td class="cl">Ghana Railways Company Ltd</td><td class="sec">Transport · State enterprise</td><td class="tk"></td></tr>
+      <tr><td class="no">003</td><td class="cl">University of Cape Coast</td><td class="sec">Education</td><td class="tk"></td></tr>
+      <tr><td class="no">004</td><td class="cl">Ghana Investment Promotion Centre</td><td class="sec">Government agency</td><td class="tk"></td></tr>
+      <tr><td class="no">005</td><td class="cl">Revenue Agencies Governing Board</td><td class="sec">Government agency</td><td class="tk"></td></tr>
+      <tr><td class="no">006</td><td class="cl">Pomadze Poultry Enterprise Ltd</td><td class="sec">Agriculture</td><td class="tk"></td></tr>
+      <tr><td class="no">007</td><td class="cl">Nafana Rural Bank Ltd</td><td class="sec">Rural bank</td><td class="tk"></td></tr>
+      <tr><td class="no">008</td><td class="cl">Derma Area Rural Bank Ltd</td><td class="sec">Rural bank</td><td class="tk"></td></tr>
+      <tr><td class="no">009</td><td class="cl">Asutifi Rural Bank Ltd</td><td class="sec">Rural bank</td><td class="tk"></td></tr>
+      <tr><td class="no">010</td><td class="cl">Ahafo-Ano Premier Rural Bank Ltd</td><td class="sec">Rural bank</td><td class="tk"></td></tr>
     </tbody>
   </table>
-  <p class="note">Client list as previously published by the firm. To be confirmed and updated with current assignments.</p>
-</div></section>
+  <div class="legend"><svg viewBox="0 0 26 22"><path d="M3 12 L10 19 L23 3"/></svg> Engagement completed · list as previously published by the firm, to be updated</div>
+  <div class="folio sc">— 03 —</div>
+</section>
 
-<section class="firm" id="firm"><div class="wrap">
-  <blockquote>Since the establishment of the firm in 1987, our primary objective has always been quality.</blockquote>
-  <div class="body">
-    <div class="eyebrow">The firm</div>
-    <p style="margin-top:16px">Asafu-Adjaye &amp; Partners is an incorporated private partnership, registered at the Registrar-General's Department in Accra on 26 November 1987. The firm is recognised by the Institute of Chartered Accountants (Ghana) as a reputable practising firm.</p>
-    <p>Our staff bring expertise in accounting, finance, business and investment management, and health and hospital administration, so we understand the organisations we audit, not only their numbers.</p>
-    <ul class="ticks">
-      <li>Quality professionals who develop practical solutions to difficult problems</li>
-      <li>Peer review of audit working papers with associate firm Opoku Andoh &amp; Co., Tema</li>
-      <li>Experienced in World Bank and donor-sponsored project audits</li>
-    </ul>
+<!-- 04 REGISTERED OFFICE -->
+<section class="page" id="office">
+  <div class="runhead sc"><span>Asafu-Adjaye &amp; Partners</span><span>Corporate information</span></div>
+  <h2 class="title">Registered office and branch</h2>
+  <p class="to">Monday to Friday, 9:00 to 17:00</p>
+  <div class="offices">
+    <div><h3>Registered office · Accra</h3>
+      <p>88 Kwame Nkrumah Avenue, Adabraka</p><p>Near Roxy Cinema, opposite Wiseway Cleaners</p><p>P. O. Box AN 15110, Accra-North</p>
+      <p class="mono" style="margin-top:8px"><a href="tel:+233302222614">0302 222 614</a></p>
+      <iframe loading="lazy" title="Map: 88 Kwame Nkrumah Avenue, Adabraka" src="https://www.google.com/maps?q=5.5580382,-0.2122809&z=16&output=embed"></iframe></div>
+    <div><h3>Branch · Kumasi</h3>
+      <p>Oduro 44, Manhyia</p><p>Near Manhyia Polyclinic, next to the Ashanti Regional House of Chiefs</p>
+      <iframe loading="lazy" title="Map: Manhyia, Kumasi" src="https://www.google.com/maps?q=Manhyia+Polyclinic,+Kumasi&z=15&output=embed"></iframe></div>
   </div>
-</div></section>
+  <div class="folio sc">— 04 —</div>
+</section>
 
-<section class="offices" id="offices"><div class="wrap">
-  <div class="sec-head">
-    <div><div class="eyebrow" style="color:var(--brass-l)">Offices</div><h2>Closer to you than you think.</h2></div>
-    <p>Two offices serving clients in the south and the middle belt of Ghana.</p>
-  </div>
-  <div class="off">
-    <article>
-      <div class="eyebrow" style="color:var(--brass-l)">Head office</div>
-      <h3>Accra</h3>
-      <p>88 Kwame Nkrumah Avenue, Adabraka</p>
-      <p>Near Roxy Cinema, opposite Wiseway Cleaners</p>
-      <p>P. O. Box AN 15110, Accra-North</p>
-      <p style="margin-top:12px"><a href="tel:+233302222614">0302 222 614</a></p>
-      <iframe class="map" loading="lazy" title="Map: 88 Kwame Nkrumah Avenue, Adabraka" src="https://www.google.com/maps?q=5.5580382,-0.2122809&z=16&output=embed"></iframe>
-    </article>
-    <article>
-      <div class="eyebrow" style="color:var(--brass-l)">Branch</div>
-      <h3>Kumasi</h3>
-      <p>Oduro 44, Manhyia</p>
-      <p>Near Manhyia Polyclinic, next to the Ashanti Regional House of Chiefs</p>
-      <p style="margin-top:12px">Monday to Friday, 9:00 to 17:00</p>
-      <iframe class="map" loading="lazy" title="Map: Manhyia, Kumasi" src="https://www.google.com/maps?q=Manhyia+Polyclinic,+Kumasi&z=15&output=embed"></iframe>
-    </article>
-  </div>
-</div></section>
-
-<section class="contact" id="contact"><div class="wrap">
-  <div>
-    <div class="eyebrow">Engage us</div>
-    <h2>Request a proposal.</h2>
-    <p style="color:var(--mute)">Tell us about your organisation and the assignment. A partner will reply with scope, timing and fees.</p>
-    <div class="direct">
-      <a href="tel:+233302222614"><span>Office</span><span>0302 222 614</span></a>
-      <a href="mailto:aapghana1@gmail.com"><span>Email</span><span>aapghana1@gmail.com</span></a>
-      <a href="https://wa.me/233244506265"><span>WhatsApp</span><span>024 450 6265</span></a>
-    </div>
-  </div>
-  <form class="req" onsubmit="event.preventDefault();const f=new FormData(this);const t=`Good day, I would like a proposal from Asafu-Adjaye & Partners.%0A%0AName: ${encodeURIComponent(f.get('n'))}%0AOrganisation: ${encodeURIComponent(f.get('o'))}%0AService: ${encodeURIComponent(f.get('s'))}%0ADetails: ${encodeURIComponent(f.get('m'))}`;window.open('https://wa.me/233244506265?text='+t,'_blank');">
-    <div class="two">
-      <label>Your name<input name="n" required autocomplete="name"></label>
-      <label>Organisation<input name="o" required autocomplete="organization"></label>
-    </div>
-    <label>Service<select name="s">
-      <option>Statutory audit &amp; assurance</option><option>Public sector / MDA audit</option><option>Donor or World Bank project audit</option>
-      <option>Internal audit</option><option>Accounting services</option><option>Financial report for bank credit</option>
-    </select></label>
-    <label>About the assignment<textarea name="m" rows="4" placeholder="Financial year, size of the organisation, deadlines"></textarea></label>
-    <button class="btn" type="submit" style="justify-content:center">Send request on WhatsApp <span class="arr">→</span></button>
-    <small>Your request opens in WhatsApp, ready to send to the firm.</small>
+<!-- 05 ENGAGEMENT LETTER -->
+<section class="page" id="engage">
+  <div class="runhead sc"><span>Asafu-Adjaye &amp; Partners</span><span>Engagement</span></div>
+  <h2 class="title">Engagement letter</h2>
+  <p class="to">Fill in the blanks. It opens in WhatsApp, ready to send to a partner.</p>
+  <form class="letter" id="letter">
+    <div class="date" id="today"></div>
+    <p>The Partners,<br>Asafu-Adjaye &amp; Partners, Chartered Accountants</p>
+    <p>Dear Sirs,</p>
+    <p>We, <input class="w-l" name="org" required placeholder="organisation" aria-label="Organisation">, wish to engage your firm for
+      <select name="svc" aria-label="Service"><option>a statutory audit</option><option>a public sector / MDA audit</option><option>a donor or World Bank project audit</option>
+      <option>an internal audit</option><option>accounting services</option><option>a financial report for bank credit</option></select>
+      for the financial year ending <input class="w-s" name="fy" placeholder="31 Dec 2026" aria-label="Financial year end">.</p>
+    <p>Please contact <input class="w-m" name="name" required placeholder="your name" aria-label="Your name"> on <input class="w-s" name="tel" type="tel" required placeholder="phone" aria-label="Phone"> with your proposal.</p>
+    <label class="sc" style="color:var(--mute)" for="m">Additional details (optional)</label>
+    <textarea id="m" name="m" rows="3" placeholder="Size of the organisation, deadlines, previous auditor"></textarea>
+    <p class="yours">Yours faithfully,</p>
+    <button class="btn" type="submit">Sign and send on WhatsApp →</button>
+    <p class="hint">Prefer to call? 0302 222 614 · Email aapghana1@gmail.com</p>
   </form>
-</div></section>
+  <div class="folio sc">— 05 —</div>
+</section>
+</main>
 
-<footer><div class="wrap">
-  <div><b>Asafu-Adjaye &amp; Partners</b><br>Chartered Accountants · Est. 1987 · Reg. P-10,318</div>
-  <div>88 Kwame Nkrumah Avenue, Adabraka, Accra · Oduro 44, Manhyia, Kumasi</div>
-</div></footer>
+<footer>Asafu-Adjaye &amp; Partners · Chartered Accountants · Reg. P-10,318 · 88 Kwame Nkrumah Avenue, Adabraka, Accra · Oduro 44, Manhyia, Kumasi</footer>
 
+<script>
+// engagement letter -> WhatsApp; today's date in the letter; close mobile contents on tap
+(function () {
+  const d = new Date(); document.getElementById('today').textContent = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · Accra';
+  document.getElementById('letter').addEventListener('submit', e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    const t = `Dear Partners,\n\nWe, ${f.get('org')}, wish to engage Asafu-Adjaye & Partners for ${f.get('svc')}` +
+      (f.get('fy') ? ` for the financial year ending ${f.get('fy')}` : '') + `.\n\nContact: ${f.get('name')}, ${f.get('tel')}` +
+      (f.get('m') ? `\nDetails: ${f.get('m')}` : '') + `\n\nYours faithfully`;
+    window.open('https://wa.me/233244506265?text=' + encodeURIComponent(t), '_blank');
+  });
+  document.querySelectorAll('.spine a').forEach(a => a.addEventListener('click', () => document.getElementById('spine').classList.remove('open')));
+  // auditor's tick marks (drawn by GSAP when available; static otherwise)
+  document.querySelectorAll('td.tk').forEach(td => td.innerHTML = '<svg viewBox="0 0 26 22" aria-label="completed"><path d="M3 12 L10 19 L23 3"/></svg>');
+  // contents: highlight the page in view
+  const links = [...document.querySelectorAll('.toc a')];
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('.page').forEach(p => io.observe(p));
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
 <script>
 (function () {
-  if (!window.gsap) return;                       // no GSAP (offline/blocked): page is fully visible as is
+  if (!window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
-  const mm = gsap.matchMedia();
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
-    // hero: headline lines rise out of their masks, then the lede, buttons and ledger
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-    tl.from(".hero .eyebrow", { y: 12, opacity: 0, duration: .5 })
-      .from(".hero h1 .ln > span", { yPercent: 105, duration: .9, stagger: .12 }, "-=.2")
-      .from(".hero .lede, .hero .cta", { y: 18, opacity: 0, duration: .6, stagger: .1 }, "-=.45")
-      .from(".ledger", { y: 30, opacity: 0, duration: .8 }, "-=.7")
-      .from(".ledger .rule", { scaleX: 0, duration: .55, stagger: .09, ease: "power2.inOut" }, "-=.4")
-      .from(".ledger .stamp", { scale: 1.6, opacity: 0, rotation: -14, duration: .45, ease: "back.out(2)" }, "-=.1");
-
-    // figures count up when the band enters
-    document.querySelectorAll("[data-count]").forEach(el => {
-      const end = +el.dataset.count, o = { v: 0 };
-      gsap.to(o, { v: end, duration: 1.4, ease: "power2.out", onUpdate: () => el.textContent = Math.round(o.v),
-        scrollTrigger: { trigger: ".figs", start: "top 85%", once: true } });
-    });
-
-    // section headings + service entries
-    gsap.utils.toArray(".sec-head").forEach(h => gsap.from(h.children, { y: 26, opacity: 0, duration: .8, stagger: .12, ease: "power3.out",
-      scrollTrigger: { trigger: h, start: "top 82%", once: true } }));
-    gsap.from(".svc article", { y: 30, opacity: 0, duration: .7, stagger: .08, ease: "power3.out",
-      scrollTrigger: { trigger: ".svc", start: "top 80%", once: true } });
-
-    // client ledger: rows are entered one by one, like lines in a book
-    gsap.from("table.book tbody tr", { x: -16, opacity: 0, duration: .5, stagger: .07, ease: "power2.out",
-      scrollTrigger: { trigger: "table.book", start: "top 78%", once: true } });
-
-    gsap.from(".firm blockquote", { y: 30, opacity: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ".firm", start: "top 78%", once: true } });
-    gsap.from(".ticks li", { x: -12, opacity: 0, duration: .5, stagger: .1, scrollTrigger: { trigger: ".ticks", start: "top 85%", once: true } });
-    gsap.from(".off article", { y: 34, opacity: 0, duration: .8, stagger: .15, ease: "power3.out", scrollTrigger: { trigger: ".off", start: "top 80%", once: true } });
-    gsap.from("form.req", { y: 34, opacity: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: "form.req", start: "top 85%", once: true } });
+  // contents progress line follows the reader through the report
+  gsap.to(".toc .prog", { scaleY: 1, ease: "none", scrollTrigger: { trigger: "main", start: "top top", end: "bottom bottom", scrub: .3 } });
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    // opinion page: sheet settles on the desk, signature is written, then the seal is stamped
+    const sig = document.getElementById("sigpath"), L = sig.getTotalLength();
+    gsap.set(sig, { strokeDasharray: L, strokeDashoffset: L });
+    gsap.timeline({ defaults: { ease: "power3.out" } })
+      .from("#opinion", { y: 40, rotation: -.6, opacity: 0, duration: .9 })
+      .from("#opinion .letterhead, #opinion .title, #opinion .to", { y: 14, opacity: 0, duration: .5, stagger: .08 }, "-=.4")
+      .from("#opinion h3, #opinion .opinion, #opinion .opinion ~ p, .keymatters tr", { y: 12, opacity: 0, duration: .45, stagger: .06 }, "-=.2")
+      .to(sig, { strokeDashoffset: 0, duration: 1.6, ease: "power1.inOut" }, "+=.1")
+      .from(".stamp", { scale: 1.9, opacity: 0, rotation: -40, duration: .35, ease: "power4.in" }, "-=.25")
+      .to("#opinion", { x: 2, duration: .05, yoyo: true, repeat: 3 }, ">-0.02");
+    // every later page lands on the desk as you reach it
+    gsap.utils.toArray(".page:not(#opinion)").forEach(pg => gsap.from(pg, { y: 60, rotation: () => gsap.utils.random(-.8, .8), opacity: 0, duration: .9, ease: "power3.out",
+      scrollTrigger: { trigger: pg, start: "top 88%", once: true } }));
+    gsap.from(".note", { y: 18, opacity: 0, duration: .5, stagger: .08, scrollTrigger: { trigger: ".notes", start: "top 80%", once: true } });
+    // schedule: the auditor ticks each engagement in red pen, row by row
+    const ticks = gsap.utils.toArray("td.tk path");
+    ticks.forEach(p => { const l = p.getTotalLength(); gsap.set(p, { strokeDasharray: l, strokeDashoffset: l }); });
+    gsap.to(ticks, { strokeDashoffset: 0, duration: .28, stagger: .16, ease: "power2.out", scrollTrigger: { trigger: "table.sched", start: "top 70%", once: true } });
+    gsap.from("#engage .letter > *", { y: 14, opacity: 0, duration: .45, stagger: .06, scrollTrigger: { trigger: "#engage", start: "top 75%", once: true } });
   });
 })();
 </script>

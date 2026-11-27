@@ -154,6 +154,37 @@ footer { margin-left: 300px; padding: 0 56px 46px; text-align: center; color: va
   .letter .w-l, .letter .w-m { width: 100%; }
   .letter .w-s { width: 14ch; }
 }
+
+/* ---- textures & desk objects (Nov 27: user asked for contextual background) ---- */
+body { background-color: #234b40;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23l)'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 55% 35%, #2b5a4c 0%, #1d4237 60%, #142f28 100%);
+  background-attachment: fixed; background-blend-mode: soft-light, multiply, normal; }
+main { position: relative; }
+main::before { content: ""; position: fixed; inset: 18px 18px 18px 318px; border: 1px solid rgba(210,176,106,.28); outline: 1px solid rgba(210,176,106,.12);
+  outline-offset: 5px; pointer-events: none; z-index: 0; }
+.page { background-color: var(--paper); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-blend-mode: multiply; background-size: 220px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.08), 0 40px 70px -30px rgba(0,0,0,.55), 0 10px 22px -10px rgba(0,0,0,.35); z-index: 1; }
+.page > * { position: relative; z-index: 1; }
+.page > .folio { position: absolute; }
+#opinion::before { content: ""; position: absolute; z-index: 0; width: 520px; height: 520px; right: -60px; top: 160px; opacity: .05; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='none' stroke='%230f3d33' stroke-width='2'/%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='%230f3d33' stroke-width='1' stroke-dasharray='2 3'/%3E%3Ctext x='50' y='58' text-anchor='middle' font-family='Georgia' font-size='26' fill='%230f3d33'%3EA%26amp;P%3C/text%3E%3C/svg%3E") center/contain no-repeat; }
+#schedule { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), repeating-linear-gradient(to bottom, transparent 0 31px, rgba(15,61,51,.07) 31px 32px),
+  linear-gradient(to right, transparent 64px, rgba(179,38,30,.22) 64px 65px, transparent 65px 69px, rgba(179,38,30,.22) 69px 70px, transparent 70px);
+  background-size: 220px, auto, auto; background-blend-mode: multiply, normal, normal; }
+.page > .tab { position: absolute; right: -38px; width: 38px; padding: 14px 0; text-align: center; text-decoration: none; border-radius: 0 6px 6px 0;
+  font: 500 12px/1 var(--mono); color: #fff; writing-mode: vertical-rl; letter-spacing: .12em; box-shadow: 4px 6px 12px -6px rgba(0,0,0,.5); z-index: 0; }
+.tab b { font-weight: 500; color: var(--brass-g); }
+.page > .clip { position: absolute; left: 40px; top: -26px; width: 34px; height: 92px; z-index: 3; filter: drop-shadow(2px 3px 2px rgba(0,0,0,.25)); }
+.pen { position: absolute; width: 46px; height: 430px; top: 120px; left: calc(50% + 470px); transform: rotate(9deg); z-index: 2; pointer-events: none;
+  filter: drop-shadow(10px 14px 10px rgba(0,0,0,.45)); }
+.sign { position: relative; }
+.sign .stamp { position: relative; z-index: 2; }
+.sign .guil { position: absolute; right: -24px; bottom: -24px; width: 210px; height: 210px; opacity: .22; z-index: 0; }
+footer { position: relative; z-index: 1; color: #cfe0d8; }
+footer svg { display: block; margin: 0 auto 16px; width: min(560px, 90%); height: 46px; opacity: .55; }
+@media (max-width: 1360px) { .pen { display: none; } }
+@media (max-width: 860px) { .page > .tab, main::before { display: none; } .page > .clip { left: 22px; width: 28px; height: 76px; top: -20px; }
+  #opinion::before { width: 320px; height: 320px; right: -80px; } }
 </style>
 <style>body{margin:0}</style>
 </head>
@@ -183,7 +214,10 @@ footer { margin-left: 300px; padding: 0 56px 46px; text-align: center; color: va
 
 <main>
 <!-- 01 OPINION -->
+<svg class="pen" viewBox="0 0 46 430" aria-hidden="true"><defs><linearGradient id="lq" x1="0" x2="1"><stop offset="0" stop-color="#0b2a23"/><stop offset=".35" stop-color="#2d6b58"/><stop offset=".6" stop-color="#123a30"/><stop offset="1" stop-color="#081d18"/></linearGradient><linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#7a5a1e"/><stop offset=".45" stop-color="#f1d79a"/><stop offset="1" stop-color="#8a6a29"/></linearGradient></defs><rect x="9" y="8" width="28" height="150" rx="13" fill="url(#lq)"/><rect x="31" y="22" width="5" height="96" rx="2.5" fill="url(#gd)"/><rect x="8" y="150" width="30" height="12" fill="url(#gd)"/><rect x="10" y="162" width="26" height="190" rx="6" fill="url(#lq)"/><rect x="9" y="340" width="28" height="8" fill="url(#gd)"/><path d="M12 352 L34 352 L23 425 Z" fill="url(#gd)"/><path d="M23 372 V420" stroke="#5b4214" stroke-width="1.2"/><circle cx="23" cy="372" r="2.6" fill="#5b4214"/></svg>
 <section class="page" id="opinion">
+  <a class="tab" href="#opinion" style="top:70px;background:#0f3d33"><b>01</b> Opinion</a>
+  <svg class="clip" viewBox="0 0 34 92" aria-hidden="true"><path d="M10 30 V76 a7 7 0 0 0 14 0 V16 a10 10 0 0 0 -20 0 V70" fill="none" stroke="#9aa3a0" stroke-width="3.2" stroke-linecap="round"/><path d="M10 30 V76 a7 7 0 0 0 14 0 V16 a10 10 0 0 0 -20 0 V70" fill="none" stroke="#eef2f0" stroke-width="1.1" stroke-linecap="round" transform="translate(-.6 -.6)"/></svg>
   <div class="runhead sc"><span>Asafu-Adjaye &amp; Partners</span><span>Independent auditor's report</span></div>
   <div class="letterhead">
     <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="#0f3d33" stroke-width="2"/>
@@ -214,6 +248,7 @@ footer { margin-left: 300px; padding: 0 56px 46px; text-align: center; color: va
       <svg class="sig" viewBox="0 0 260 92" aria-label="Signature"><path id="sigpath" d="M8 62 C 22 20, 40 18, 44 46 C 47 66, 30 74, 26 60 C 22 44, 52 30, 66 44 C 76 54, 70 70, 62 66 C 56 62, 70 40, 86 42 C 100 44, 92 66, 104 64 C 116 62, 118 34, 132 36 C 146 38, 136 62, 150 60 C 168 58, 170 28, 186 30 C 200 32, 190 58, 206 56 C 222 54, 228 40, 252 36 M 40 76 C 90 70, 160 70, 236 66"/></svg>
       <div class="who"><b>Asafu-Adjaye &amp; Partners</b><br>Chartered Accountants, Accra<br><span class="mono" style="font-size:13px;color:var(--mute)">26 Nov 1987 – present</span></div>
     </div>
+    <svg class="guil" viewBox="0 0 210 210" aria-hidden="true"><g fill="none" stroke="#8a6a29" stroke-width=".6"><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(0.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(5.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(10.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(15.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(20.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(25.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(30.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(35.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(40.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(45.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(50.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(55.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(60.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(65.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(70.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(75.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(80.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(85.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(90.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(95.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(100.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(105.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(110.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(115.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(120.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(125.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(130.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(135.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(140.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(145.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(150.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(155.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(160.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(165.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(170.0 105 105)"/><ellipse cx="105" cy="105" rx="98" ry="34" transform="rotate(175.0 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(0.0 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(7.5 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(15.0 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(22.5 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(30.0 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(37.5 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(45.0 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(52.5 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(60.0 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(67.5 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(75.0 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(82.5 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(90.0 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(97.5 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(105.0 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(112.5 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(120.0 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(127.5 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(135.0 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(142.5 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(150.0 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(157.5 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(165.0 105 105)"/><ellipse cx="105" cy="105" rx="60" ry="22" transform="rotate(172.5 105 105)"/></g></svg>
     <svg class="stamp" viewBox="0 0 160 160" aria-hidden="true">
       <defs><path id="ring" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
       <circle cx="80" cy="80" r="74" fill="none" stroke="#8a6a29" stroke-width="3"/>
@@ -233,6 +268,7 @@ footer { margin-left: 300px; padding: 0 56px 46px; text-align: center; color: va
 
 <!-- 02 NOTES -->
 <section class="page" id="notes">
+  <a class="tab" href="#notes" style="top:190px;background:#1a5444"><b>02</b> Notes</a>
   <div class="runhead sc"><span>Asafu-Adjaye &amp; Partners</span><span>Notes to the report</span></div>
   <h2 class="title">Notes to the report</h2>
   <p class="to">The services this firm provides</p>
@@ -255,6 +291,7 @@ footer { margin-left: 300px; padding: 0 56px 46px; text-align: center; color: va
 
 <!-- 03 SCHEDULE -->
 <section class="page" id="schedule">
+  <a class="tab" href="#schedule" style="top:310px;background:#7a2a22"><b>03</b> Schedule</a>
   <div class="runhead sc"><span>Asafu-Adjaye &amp; Partners</span><span>Schedule 1</span></div>
   <h2 class="title">Schedule 1: Selected engagements</h2>
   <p class="to">Audit and advisory assignments completed for public institutions, state enterprises and rural banks</p>
@@ -279,6 +316,7 @@ footer { margin-left: 300px; padding: 0 56px 46px; text-align: center; color: va
 
 <!-- 04 REGISTERED OFFICE -->
 <section class="page" id="office">
+  <a class="tab" href="#office" style="top:430px;background:#3d4a46"><b>04</b> Office</a>
   <div class="runhead sc"><span>Asafu-Adjaye &amp; Partners</span><span>Corporate information</span></div>
   <h2 class="title">Registered office and branch</h2>
   <p class="to">Monday to Friday, 9:00 to 17:00</p>
@@ -296,6 +334,7 @@ footer { margin-left: 300px; padding: 0 56px 46px; text-align: center; color: va
 
 <!-- 05 ENGAGEMENT LETTER -->
 <section class="page" id="engage">
+  <a class="tab" href="#engage" style="top:550px;background:#6e5420"><b>05</b> Engage</a>
   <div class="runhead sc"><span>Asafu-Adjaye &amp; Partners</span><span>Engagement</span></div>
   <h2 class="title">Engagement letter</h2>
   <p class="to">Fill in the blanks. It opens in WhatsApp, ready to send to a partner.</p>
@@ -318,7 +357,7 @@ footer { margin-left: 300px; padding: 0 56px 46px; text-align: center; color: va
 </section>
 </main>
 
-<footer>Asafu-Adjaye &amp; Partners · Chartered Accountants · Reg. P-10,318 · 88 Kwame Nkrumah Avenue, Adabraka, Accra · Oduro 44, Manhyia, Kumasi</footer>
+<footer><svg viewBox="0 0 560 46" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#d2b06a" stroke-width=".7"><path d="M0 23.0 Q 10 5 20 23 Q 30 41 40 23 Q 50 5 60 23 Q 70 41 80 23 Q 90 5 100 23 Q 110 41 120 23 Q 130 5 140 23 Q 150 41 160 23 Q 170 5 180 23 Q 190 41 200 23 Q 210 5 220 23 Q 230 41 240 23 Q 250 5 260 23 Q 270 41 280 23 Q 290 5 300 23 Q 310 41 320 23 Q 330 5 340 23 Q 350 41 360 23 Q 370 5 380 23 Q 390 41 400 23 Q 410 5 420 23 Q 430 41 440 23 Q 450 5 460 23 Q 470 41 480 23 Q 490 5 500 23 Q 510 41 520 23 Q 530 5 540 23 Q 550 41 560 23"/><path d="M0 34.8 Q 10 41 20 23 Q 30 5 40 23 Q 50 41 60 23 Q 70 5 80 23 Q 90 41 100 23 Q 110 5 120 23 Q 130 41 140 23 Q 150 5 160 23 Q 170 41 180 23 Q 190 5 200 23 Q 210 41 220 23 Q 230 5 240 23 Q 250 41 260 23 Q 270 5 280 23 Q 290 41 300 23 Q 310 5 320 23 Q 330 41 340 23 Q 350 5 360 23 Q 370 41 380 23 Q 390 5 400 23 Q 410 41 420 23 Q 430 5 440 23 Q 450 41 460 23 Q 470 5 480 23 Q 490 41 500 23 Q 510 5 520 23 Q 530 41 540 23 Q 550 5 560 23"/><path d="M0 35.7 Q 10 5 20 23 Q 30 41 40 23 Q 50 5 60 23 Q 70 41 80 23 Q 90 5 100 23 Q 110 41 120 23 Q 130 5 140 23 Q 150 41 160 23 Q 170 5 180 23 Q 190 41 200 23 Q 210 5 220 23 Q 230 41 240 23 Q 250 5 260 23 Q 270 41 280 23 Q 290 5 300 23 Q 310 41 320 23 Q 330 5 340 23 Q 350 41 360 23 Q 370 5 380 23 Q 390 41 400 23 Q 410 5 420 23 Q 430 41 440 23 Q 450 5 460 23 Q 470 41 480 23 Q 490 5 500 23 Q 510 41 520 23 Q 530 5 540 23 Q 550 41 560 23"/><path d="M0 25.0 Q 10 41 20 23 Q 30 5 40 23 Q 50 41 60 23 Q 70 5 80 23 Q 90 41 100 23 Q 110 5 120 23 Q 130 41 140 23 Q 150 5 160 23 Q 170 41 180 23 Q 190 5 200 23 Q 210 41 220 23 Q 230 5 240 23 Q 250 41 260 23 Q 270 5 280 23 Q 290 41 300 23 Q 310 5 320 23 Q 330 41 340 23 Q 350 5 360 23 Q 370 41 380 23 Q 390 5 400 23 Q 410 41 420 23 Q 430 5 440 23 Q 450 41 460 23 Q 470 5 480 23 Q 490 41 500 23 Q 510 5 520 23 Q 530 41 540 23 Q 550 5 560 23"/><path d="M0 12.4 Q 10 5 20 23 Q 30 41 40 23 Q 50 5 60 23 Q 70 41 80 23 Q 90 5 100 23 Q 110 41 120 23 Q 130 5 140 23 Q 150 41 160 23 Q 170 5 180 23 Q 190 41 200 23 Q 210 5 220 23 Q 230 41 240 23 Q 250 5 260 23 Q 270 41 280 23 Q 290 5 300 23 Q 310 41 320 23 Q 330 5 340 23 Q 350 41 360 23 Q 370 5 380 23 Q 390 41 400 23 Q 410 5 420 23 Q 430 41 440 23 Q 450 5 460 23 Q 470 41 480 23 Q 490 5 500 23 Q 510 41 520 23 Q 530 5 540 23 Q 550 41 560 23"/><path d="M0 9.6 Q 10 41 20 23 Q 30 5 40 23 Q 50 41 60 23 Q 70 5 80 23 Q 90 41 100 23 Q 110 5 120 23 Q 130 41 140 23 Q 150 5 160 23 Q 170 41 180 23 Q 190 5 200 23 Q 210 41 220 23 Q 230 5 240 23 Q 250 41 260 23 Q 270 5 280 23 Q 290 41 300 23 Q 310 5 320 23 Q 330 41 340 23 Q 350 5 360 23 Q 370 41 380 23 Q 390 5 400 23 Q 410 41 420 23 Q 430 5 440 23 Q 450 41 460 23 Q 470 5 480 23 Q 490 41 500 23 Q 510 5 520 23 Q 530 41 540 23 Q 550 5 560 23"/></g></svg>Asafu-Adjaye &amp; Partners · Chartered Accountants · Reg. P-10,318 · 88 Kwame Nkrumah Avenue, Adabraka, Accra · Oduro 44, Manhyia, Kumasi</footer>
 
 <script>
 // engagement letter -> WhatsApp; today's date in the letter; close mobile contents on tap

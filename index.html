@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Asafu-Adjaye &amp; Partners | Chartered Accountants, Accra &amp; Kumasi · Since 1987</title>
+<meta name="description" content="Asafu-Adjaye & Partners, Chartered Accountants since 1987. Independent audit and assurance for government institutions, banks, donor-funded projects and companies. Offices in Adabraka, Accra and Manhyia, Kumasi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Schibsted+Grotesk:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500&display=swap">
+<style>
+/* Asafu-Adjaye & Partners — no surviving logo/colours online (old site images were never archived), so this
+   look is OUR proposal, explained in the pitch: an "audit ledger" — deep ledger green, warm paper, brass seal.
+   Patterns from the niche study (Saffery, HaysMac): calm serif headline, one deep colour, white space,
+   trust signals first. Motion: GSAP 3.15.1 + ScrollTrigger, disabled under prefers-reduced-motion.
+   Copy = the firm's own words from its 2013 site + SEC/ICAG registers. Spectral + Schibsted Grotesk + Red Hat Mono. */
+:root {
+  --paper: #f4f1ea; --white: #fffefb; --ink: #13201c; --mute: #56605b; --line: #d9d3c4;
+  --green: #0f3d33; --green-2: #15513f; --green-l: #e3ece7; --brass: #a8823a; --brass-l: #d9bf86;
+  --serif: "Spectral", Georgia, serif; --sans: "Schibsted Grotesk", system-ui, sans-serif; --mono: "Red Hat Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.mono { font-family: var(--mono); letter-spacing: .02em; }
+.eyebrow { font: 500 12.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+
+/* top strip + nav */
+.strip { background: var(--green); color: #cfe0d8; font: 500 12.5px/1 var(--mono); letter-spacing: .06em; }
+.strip .wrap { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.strip a { text-decoration: none; color: #fff; }
+.strip .left span + span::before { content: "·"; margin: 0 10px; color: var(--brass-l); }
+nav.top { position: sticky; top: 0; z-index: 20; background: rgba(244, 241, 234, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.seal { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--green); display: grid; place-items: center;
+  font: 500 15px/1 var(--serif); color: var(--green); position: relative; flex: none; }
+.seal::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1px dashed var(--brass); }
+.brand b { display: block; font: 500 19px/1.1 var(--serif); letter-spacing: .01em; }
+.brand small { display: block; font: 500 10.5px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.links { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+.links a { text-decoration: none; color: var(--ink); }
+.links a:hover { color: var(--green-2); }
+.links a.btn, .links a.btn:hover { color: #fff; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px; font: 600 15px/1 var(--sans); text-decoration: none;
+  border: 1.5px solid var(--green); background: var(--green); color: #fff; cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover { background: var(--green-2); }
+.btn.ghost { background: transparent; color: var(--green); }
+.btn.ghost:hover { background: var(--green); color: #fff; }
+.btn .arr { transition: transform .2s; }
+.btn:hover .arr { transform: translateX(3px); }
+.menu-btn { display: none; background: none; border: 1.5px solid var(--green); width: 44px; height: 44px; font-size: 20px; color: var(--green); cursor: pointer; }
+
+/* hero */
+.hero { padding: 84px 0 72px; }
+.hero .wrap { display: grid; grid-template-columns: 1.25fr .9fr; gap: 64px; align-items: end; }
+.hero h1 { font: 300 clamp(44px, 6vw, 84px)/1.02 var(--serif); letter-spacing: -.02em; margin: 18px 0 26px; }
+.hero h1 em { font-style: italic; color: var(--green-2); }
+.hero h1 .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+.hero h1 .ln > span { display: inline-block; }
+.hero p.lede { font-size: 19px; max-width: 34em; color: #2c3833; margin: 0 0 32px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.ledger { background: var(--white); border: 1px solid var(--line); padding: 28px 28px 22px; position: relative; box-shadow: 0 24px 50px -30px rgba(15, 61, 51, .35); }
+.ledger::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--green); }
+.ledger h3 { margin: 0 0 14px; font: 500 12.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.ledger .row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; position: relative; font-size: 15.5px; }
+.ledger .row .rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); transform-origin: left; }
+.ledger .row span:last-child { font-family: var(--mono); font-size: 14.5px; text-align: right; }
+.ledger .stamp { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1.5px solid var(--brass);
+  color: var(--brass); font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; transform: rotate(-2deg); }
+
+/* figures band */
+.figs { background: var(--green); color: #fff; }
+.figs .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.fig { padding: 40px 28px; border-left: 1px solid rgba(255, 255, 255, .14); }
+.fig:first-child { border-left: 0; padding-left: 0; }
+.fig .n { font: 300 58px/1 var(--serif); letter-spacing: -.02em; }
+.fig .n sup { font-size: .45em; color: var(--brass-l); margin-left: 2px; }
+.fig .l { margin-top: 10px; font-size: 14.5px; color: #cfe0d8; max-width: 16em; }
+
+section { padding: 104px 0; }
+.sec-head { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: end; margin-bottom: 56px; }
+.sec-head h2 { font: 300 clamp(34px, 4.2vw, 54px)/1.08 var(--serif); letter-spacing: -.015em; margin: 14px 0 0; }
+.sec-head p { margin: 0; color: var(--mute); font-size: 17.5px; }
+
+/* services */
+.svc { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+.svc article { padding: 30px 30px 34px 0; border-bottom: 1px solid var(--line); position: relative; }
+.svc article + article { padding-left: 30px; border-left: 1px solid var(--line); }
+.svc article:nth-child(3n+1) { padding-left: 0; border-left: 0; }
+.svc .no { font: 500 13px/1 var(--mono); color: var(--brass); }
+.svc h3 { font: 400 25px/1.2 var(--serif); margin: 16px 0 10px; }
+.svc p { margin: 0; color: var(--mute); font-size: 15.5px; }
+
+/* track record ledger */
+.record { background: var(--white); border-block: 1px solid var(--line); }
+table.book { width: 100%; border-collapse: collapse; font-size: 16px; }
+table.book th { text-align: left; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute);
+  padding: 0 0 14px; border-bottom: 2px solid var(--ink); }
+table.book td { padding: 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.book td:first-child { font-family: var(--mono); color: var(--brass); width: 64px; font-size: 14px; padding-top: 21px; }
+table.book td:nth-child(2) { font: 400 21px/1.3 var(--serif); }
+table.book td:last-child { color: var(--mute); text-align: right; font-size: 15px; }
+.note { margin-top: 18px; font-size: 13.5px; color: var(--mute); }
+
+/* firm */
+.firm .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+.firm blockquote { margin: 0; font: 300 clamp(26px, 2.8vw, 36px)/1.3 var(--serif); color: var(--green); }
+.firm blockquote::before { content: "“"; display: block; font-size: 2.4em; line-height: .6; color: var(--brass); }
+.firm .body p { margin: 0 0 18px; color: #2c3833; }
+.ticks { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.ticks li { display: flex; gap: 12px; align-items: baseline; font-size: 15.5px; }
+.ticks li::before { content: "✓"; color: var(--brass); font-weight: 700; }
+
+/* offices */
+.offices { background: var(--green); color: #fff; }
+.offices .sec-head p { color: #cfe0d8; }
+.off { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.off article { border: 1px solid rgba(255, 255, 255, .18); padding: 30px; }
+.off h3 { font: 400 30px/1.1 var(--serif); margin: 10px 0 14px; }
+.off p { margin: 0 0 6px; color: #dfeae5; }
+.off a { color: #fff; }
+.off .map { margin-top: 22px; aspect-ratio: 16/8; width: 100%; border: 0; filter: grayscale(.4) contrast(1.05); }
+
+/* contact */
+.contact .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 72px; }
+.contact h2 { font: 300 clamp(34px, 4.2vw, 54px)/1.08 var(--serif); margin: 14px 0 18px; letter-spacing: -.015em; }
+.contact .direct { margin-top: 28px; display: grid; gap: 14px; }
+.contact .direct a { display: flex; justify-content: space-between; gap: 12px; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.contact .direct a span:last-child { font-family: var(--mono); color: var(--green); }
+form.req { background: var(--white); border: 1px solid var(--line); padding: 34px; display: grid; gap: 18px; }
+form.req label { display: grid; gap: 7px; font: 500 12.5px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+form.req input, form.req select, form.req textarea { font: 400 16px/1.4 var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line);
+  padding: 13px 14px; border-radius: 0; width: 100%; }
+form.req input:focus, form.req select:focus, form.req textarea:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+form.req .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+form.req small { color: var(--mute); font-size: 13px; }
+
+footer { background: var(--ink); color: #b9c4bf; padding: 46px 0; font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+footer b { color: #fff; font: 500 17px var(--serif); }
+
+/* phones / small tablets (desktop layout holds to ~860px) */
+@media (max-width: 860px) {
+  .links { display: none; }
+  .menu-btn { display: inline-grid; place-items: center; }
+  .links.open { display: flex; position: absolute; top: 74px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 24px 20px; }
+  .links.open a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .links.open .btn { margin-top: 14px; justify-content: center; }
+  .strip .right { display: none; }
+  .hero { padding: 52px 0 56px; }
+  .hero .wrap, .sec-head, .firm .wrap, .contact .wrap, .off { grid-template-columns: 1fr; gap: 36px; }
+  .figs .wrap { grid-template-columns: 1fr 1fr; }
+  .fig { padding: 28px 18px; }
+  .fig:nth-child(3) { border-left: 0; padding-left: 0; }
+  .fig:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .14); }
+  .fig .n { font-size: 44px; }
+  .svc { grid-template-columns: 1fr; }
+  .svc article, .svc article + article { padding: 26px 0; border-left: 0; }
+  section { padding: 72px 0; }
+  table.book td:last-child { display: none; }
+  form.req { padding: 24px; }
+  form.req .two { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .strip .left span:nth-child(3) { display: none; }
+  .brand small { display: none; }
+  .wrap { width: min(1200px, 100% - 32px); }
+}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <div class="left"><span>ICAG licensed</span><span>SEC registered audit firm</span><span>Accra · Kumasi</span></div>
+  <div class="right"><a href="tel:+233302222614">0302 222 614</a></div>
+</div></div>
+
+<nav class="top"><div class="wrap">
+  <a class="brand" href="#top"><span class="seal">A&amp;P</span><span><b>Asafu-Adjaye &amp; Partners</b><small>Chartered Accountants · Est. 1987</small></span></a>
+  <div class="links" id="links">
+    <a href="#services">Services</a><a href="#record">Track record</a><a href="#firm">The firm</a><a href="#offices">Offices</a>
+    <a class="btn" href="#contact">Request a proposal <span class="arr">→</span></a>
+  </div>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false" onclick="const l=document.getElementById('links');const o=l.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'✕':'☰'">☰</button>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="eyebrow">Chartered Accountants · Adabraka, Accra</div>
+    <h1><span class="ln"><span>Independent audit</span></span><span class="ln"><span>and assurance,</span></span><span class="ln"><span><em>since 1987.</em></span></span></h1>
+    <p class="lede">A partner-led firm of Chartered Accountants trusted to audit government institutions and MDAs on behalf of the Auditor-General, and shortlisted by leading commercial banks.</p>
+    <div class="cta"><a class="btn" href="#contact">Request a proposal <span class="arr">→</span></a><a class="btn ghost" href="#record">See our track record</a></div>
+  </div>
+  <aside class="ledger" aria-label="Firm particulars">
+    <h3>Firm particulars</h3>
+    <div class="row"><span>Established</span><span>26 Nov 1987</span><i class="rule"></i></div>
+    <div class="row"><span>Registration no.</span><span>P-10,318</span><i class="rule"></i></div>
+    <div class="row"><span>Institute of Chartered Accountants (Ghana)</span><span>Licensed</span><i class="rule"></i></div>
+    <div class="row"><span>Securities &amp; Exchange Commission</span><span>Registered auditor</span><i class="rule"></i></div>
+    <div class="row"><span>Offices</span><span>Accra · Kumasi</span><i class="rule"></i></div>
+    <div class="stamp">✓ In good standing</div>
+  </aside>
+</div></header>
+
+<div class="figs"><div class="wrap">
+  <div class="fig"><div class="n"><span data-count="38">38</span></div><div class="l">years in practice, since November 1987</div></div>
+  <div class="fig"><div class="n"><span data-count="10">10</span><sup>+</sup></div><div class="l">public bodies and banks on our published client list</div></div>
+  <div class="fig"><div class="n"><span data-count="2">2</span></div><div class="l">offices: Adabraka, Accra and Manhyia, Kumasi</div></div>
+  <div class="fig"><div class="n">ACCA</div><div class="l">partners are Fellows of ACCA (UK) and members of ICAG</div></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">What we do</div><h2>Assurance for the institutions Ghana depends on.</h2></div>
+    <p>From state enterprises to rural banks and donor-funded projects, we deliver audits that boards, regulators and lenders can rely on.</p>
+  </div>
+  <div class="svc">
+    <article><div class="no">01</div><h3>Statutory audit &amp; assurance</h3><p>Independent audits of companies and banks, prepared to ICAG and international standards.</p></article>
+    <article><div class="no">02</div><h3>Public sector &amp; MDA audits</h3><p>Audits of government institutions and MDAs carried out on behalf of the Auditor-General of Ghana.</p></article>
+    <article><div class="no">03</div><h3>Donor &amp; World Bank projects</h3><p>Financial audits of World Bank and other donor-sponsored projects, to funder requirements.</p></article>
+    <article><div class="no">04</div><h3>Internal audit</h3><p>Internal firm auditing that tests controls and keeps management ahead of external review.</p></article>
+    <article><div class="no">05</div><h3>Accounting services</h3><p>Bookkeeping and preparation of financial statements by qualified, experienced staff.</p></article>
+    <article><div class="no">06</div><h3>Financial reports for bank credit</h3><p>Shortlisted by leading commercial banks to report on customers' finances ahead of advances.</p></article>
+  </div>
+</div></section>
+
+<section class="record" id="record"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow">Track record</div><h2>Selected clients.</h2></div>
+    <p>Audit and advisory assignments completed for public institutions, state enterprises and rural banks across Ghana.</p>
+  </div>
+  <table class="book">
+    <thead><tr><th>No.</th><th>Client</th><th>Sector</th></tr></thead>
+    <tbody>
+      <tr><td>001</td><td>Electricity Company of Ghana Limited</td><td>Energy · State enterprise</td></tr>
+      <tr><td>002</td><td>Ghana Railways Company Limited</td><td>Transport · State enterprise</td></tr>
+      <tr><td>003</td><td>University of Cape Coast</td><td>Education · Public university</td></tr>
+      <tr><td>004</td><td>Ghana Investment Promotion Centre</td><td>Government agency</td></tr>
+      <tr><td>005</td><td>Revenue Agencies Governing Board</td><td>Government agency</td></tr>
+      <tr><td>006</td><td>Pomadze Poultry Enterprise Limited</td><td>Agriculture</td></tr>
+      <tr><td>007</td><td>Nafana Rural Bank Limited</td><td>Banking · Rural bank</td></tr>
+      <tr><td>008</td><td>Derma Area Rural Bank Limited</td><td>Banking · Rural bank</td></tr>
+      <tr><td>009</td><td>Asutifi Rural Bank Limited</td><td>Banking · Rural bank</td></tr>
+      <tr><td>010</td><td>Ahafo-Ano Premier Rural Bank Limited</td><td>Banking · Rural bank</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Client list as previously published by the firm. To be confirmed and updated with current assignments.</p>
+</div></section>
+
+<section class="firm" id="firm"><div class="wrap">
+  <blockquote>Since the establishment of the firm in 1987, our primary objective has always been quality.</blockquote>
+  <div class="body">
+    <div class="eyebrow">The firm</div>
+    <p style="margin-top:16px">Asafu-Adjaye &amp; Partners is an incorporated private partnership, registered at the Registrar-General's Department in Accra on 26 November 1987. The firm is recognised by the Institute of Chartered Accountants (Ghana) as a reputable practising firm.</p>
+    <p>Our staff bring expertise in accounting, finance, business and investment management, and health and hospital administration, so we understand the organisations we audit, not only their numbers.</p>
+    <ul class="ticks">
+      <li>Quality professionals who develop practical solutions to difficult problems</li>
+      <li>Peer review of audit working papers with associate firm Opoku Andoh &amp; Co., Tema</li>
+      <li>Experienced in World Bank and donor-sponsored project audits</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="offices" id="offices"><div class="wrap">
+  <div class="sec-head">
+    <div><div class="eyebrow" style="color:var(--brass-l)">Offices</div><h2>Closer to you than you think.</h2></div>
+    <p>Two offices serving clients in the south and the middle belt of Ghana.</p>
+  </div>
+  <div class="off">
+    <article>
+      <div class="eyebrow" style="color:var(--brass-l)">Head office</div>
+      <h3>Accra</h3>
+      <p>88 Kwame Nkrumah Avenue, Adabraka</p>
+      <p>Near Roxy Cinema, opposite Wiseway Cleaners</p>
+      <p>P. O. Box AN 15110, Accra-North</p>
+      <p style="margin-top:12px"><a href="tel:+233302222614">0302 222 614</a></p>
+      <iframe class="map" loading="lazy" title="Map: 88 Kwame Nkrumah Avenue, Adabraka" src="https://www.google.com/maps?q=5.5580382,-0.2122809&z=16&output=embed"></iframe>
+    </article>
+    <article>
+      <div class="eyebrow" style="color:var(--brass-l)">Branch</div>
+      <h3>Kumasi</h3>
+      <p>Oduro 44, Manhyia</p>
+      <p>Near Manhyia Polyclinic, next to the Ashanti Regional House of Chiefs</p>
+      <p style="margin-top:12px">Monday to Friday, 9:00 to 17:00</p>
+      <iframe class="map" loading="lazy" title="Map: Manhyia, Kumasi" src="https://www.google.com/maps?q=Manhyia+Polyclinic,+Kumasi&z=15&output=embed"></iframe>
+    </article>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div>
+    <div class="eyebrow">Engage us</div>
+    <h2>Request a proposal.</h2>
+    <p style="color:var(--mute)">Tell us about your organisation and the assignment. A partner will reply with scope, timing and fees.</p>
+    <div class="direct">
+      <a href="tel:+233302222614"><span>Office</span><span>0302 222 614</span></a>
+      <a href="mailto:aapghana1@gmail.com"><span>Email</span><span>aapghana1@gmail.com</span></a>
+      <a href="https://wa.me/233244506265"><span>WhatsApp</span><span>024 450 6265</span></a>
+    </div>
+  </div>
+  <form class="req" onsubmit="event.preventDefault();const f=new FormData(this);const t=`Good day, I would like a proposal from Asafu-Adjaye & Partners.%0A%0AName: ${encodeURIComponent(f.get('n'))}%0AOrganisation: ${encodeURIComponent(f.get('o'))}%0AService: ${encodeURIComponent(f.get('s'))}%0ADetails: ${encodeURIComponent(f.get('m'))}`;window.open('https://wa.me/233244506265?text='+t,'_blank');">
+    <div class="two">
+      <label>Your name<input name="n" required autocomplete="name"></label>
+      <label>Organisation<input name="o" required autocomplete="organization"></label>
+    </div>
+    <label>Service<select name="s">
+      <option>Statutory audit &amp; assurance</option><option>Public sector / MDA audit</option><option>Donor or World Bank project audit</option>
+      <option>Internal audit</option><option>Accounting services</option><option>Financial report for bank credit</option>
+    </select></label>
+    <label>About the assignment<textarea name="m" rows="4" placeholder="Financial year, size of the organisation, deadlines"></textarea></label>
+    <button class="btn" type="submit" style="justify-content:center">Send request on WhatsApp <span class="arr">→</span></button>
+    <small>Your request opens in WhatsApp, ready to send to the firm.</small>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b>Asafu-Adjaye &amp; Partners</b><br>Chartered Accountants · Est. 1987 · Reg. P-10,318</div>
+  <div>88 Kwame Nkrumah Avenue, Adabraka, Accra · Oduro 44, Manhyia, Kumasi</div>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  if (!window.gsap) return;                       // no GSAP (offline/blocked): page is fully visible as is
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    // hero: headline lines rise out of their masks, then the lede, buttons and ledger
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    tl.from(".hero .eyebrow", { y: 12, opacity: 0, duration: .5 })
+      .from(".hero h1 .ln > span", { yPercent: 105, duration: .9, stagger: .12 }, "-=.2")
+      .from(".hero .lede, .hero .cta", { y: 18, opacity: 0, duration: .6, stagger: .1 }, "-=.45")
+      .from(".ledger", { y: 30, opacity: 0, duration: .8 }, "-=.7")
+      .from(".ledger .rule", { scaleX: 0, duration: .55, stagger: .09, ease: "power2.inOut" }, "-=.4")
+      .from(".ledger .stamp", { scale: 1.6, opacity: 0, rotation: -14, duration: .45, ease: "back.out(2)" }, "-=.1");
+
+    // figures count up when the band enters
+    document.querySelectorAll("[data-count]").forEach(el => {
+      const end = +el.dataset.count, o = { v: 0 };
+      gsap.to(o, { v: end, duration: 1.4, ease: "power2.out", onUpdate: () => el.textContent = Math.round(o.v),
+        scrollTrigger: { trigger: ".figs", start: "top 85%", once: true } });
+    });
+
+    // section headings + service entries
+    gsap.utils.toArray(".sec-head").forEach(h => gsap.from(h.children, { y: 26, opacity: 0, duration: .8, stagger: .12, ease: "power3.out",
+      scrollTrigger: { trigger: h, start: "top 82%", once: true } }));
+    gsap.from(".svc article", { y: 30, opacity: 0, duration: .7, stagger: .08, ease: "power3.out",
+      scrollTrigger: { trigger: ".svc", start: "top 80%", once: true } });
+
+    // client ledger: rows are entered one by one, like lines in a book
+    gsap.from("table.book tbody tr", { x: -16, opacity: 0, duration: .5, stagger: .07, ease: "power2.out",
+      scrollTrigger: { trigger: "table.book", start: "top 78%", once: true } });
+
+    gsap.from(".firm blockquote", { y: 30, opacity: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: ".firm", start: "top 78%", once: true } });
+    gsap.from(".ticks li", { x: -12, opacity: 0, duration: .5, stagger: .1, scrollTrigger: { trigger: ".ticks", start: "top 85%", once: true } });
+    gsap.from(".off article", { y: 34, opacity: 0, duration: .8, stagger: .15, ease: "power3.out", scrollTrigger: { trigger: ".off", start: "top 80%", once: true } });
+    gsap.from("form.req", { y: 34, opacity: 0, duration: .8, ease: "power3.out", scrollTrigger: { trigger: "form.req", start: "top 85%", once: true } });
+  });
+})();
+</script>
+
+<!-- jb-credit -->
+<div class="jb-credit" style="all:revert;display:block;margin:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#111;color:#cfcfcf;font:500 13px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif;text-align:center;position:relative;z-index:1">Website designed by <b style="color:#fff;white-space:nowrap">Joseph Bortey</b> · <a href="tel:+233265768743" style="color:#fff;text-decoration:underline;white-space:nowrap">026 576 8743</a></div>
+<style>@media (max-width:760px){.jb-credit{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}}</style>
+<img src="https://hits.sh/josephbortey2003-droid.github.io/asafuadjaye-demo.svg" alt="" width="1" height="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none" referrerpolicy="no-referrer" loading="eager">
+</body>
+</html>
